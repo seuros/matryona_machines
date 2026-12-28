@@ -2,7 +2,7 @@
 name = "matryona-machines"
 version = "0.7.0"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100.1"
 license = "MIT"
 description = "The glue every machines gem shares: pinned classes, exact-class reads, clone-then-keep, Integer and nanosecond converters, deterministic test RNGs"
 repository = "https://github.com/seuros/matryona_machines"

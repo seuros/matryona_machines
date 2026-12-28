@@ -2,7 +2,7 @@
 name = "matryona-machines-embedded"
 version = "0.7.0"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100.1"
 license = "MIT"
 description = "Embedded-Ruby tests for matryona-machines' ruby feature"
 publish = false
