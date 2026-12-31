@@ -78,10 +78,9 @@ assert!(rng.below(6) < 6);
     `#[magnus::wrap]` type `T` answers under, and fix magnus's own cached
     class for `T` to it. magnus otherwise resolves that class on the
     first conversion of a `T` (a method returning it, `into_value_with`,
-    `Obj::wrap`) through `Object.const_get`, a Ruby method, after the core
-    has decided: a constant redefined before then makes handles of the
-    wrong class, a redefined `const_get` runs caller code mid-call, and
-    one that raises hits magnus's `unwrap`, an uncatchable `fatal`. Call
+    `Obj::wrap`), after the core has decided: a constant redefined before
+    then makes handles of the wrong class, and a removed one hits magnus's
+    `unwrap`, an uncatchable `fatal`. Call
     one for every wrapped type in init: a missing constant is a
     `NameError` there, and so is magnus caching any other class (a wrap
     path naming another constant, a `T` converted before init). Enum wraps

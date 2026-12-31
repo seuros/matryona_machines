@@ -47,18 +47,18 @@ impl Class {
     ///
     /// magnus resolves a wrapped type's class lazily: the first conversion
     /// of a `T` (returning it from a method, `into_value_with`,
-    /// `Obj::wrap`) runs `Object.const_get("Gem::Name")`, a Ruby method,
-    /// and caches whatever it answers for the life of the process, an
-    /// exception being an `unwrap` panic, so an uncatchable `fatal`. Left
-    /// to that, the first conversion runs Ruby after the core decided:
-    /// a redefined constant makes handles of the wrong class (refused by
-    /// the gem's own exact read, so stranded), a redefined `const_get`
-    /// runs a caller's code mid-call, and one that raises kills the
-    /// process. Called from init, this resolves `scope::name` natively
-    /// first (`NameError` when missing, before magnus is asked, so its
+    /// `Obj::wrap`) looks `"Gem::Name"` up (natively since magnus 0.10,
+    /// through `Object.const_get` before) and caches whatever it finds for
+    /// the life of the process, a failure being an `unwrap` panic, so an
+    /// uncatchable `fatal`. Left to that, the lookup runs after the core
+    /// decided: a constant redefined by then makes handles of the wrong
+    /// class (refused by the gem's own exact read, so stranded), and a
+    /// removed one kills the process. Called from init, this resolves
+    /// `scope::name` natively first
+    /// (`NameError` when missing, before magnus is asked, so its
     /// panic cannot happen for a missing constant), then forces the cache
     /// and checks it holds exactly this class. After it, converting a `T`
-    /// runs no Ruby and always answers this class, whatever later
+    /// looks nothing up and always answers this class, whatever later
     /// redefines the constant.
     ///
     /// Covers [`TypedData::class`] (the struct-level `class = ".."`),
@@ -111,7 +111,7 @@ impl Class {
     /// Forces magnus's cached class for `T` and checks it is this one.
     fn wrapping<T: TypedData>(self, ruby: &Ruby) -> Result<Self, Error> {
         let pinned = self.get(ruby);
-        // magnus `unwrap`s its `const_get`; caught here, at init, that panic
+        // magnus `unwrap`s its class lookup; caught here, at init, that panic
         // is a `NameError` rather than a `fatal` from the loader. Its
         // `OnceLock` stays empty, and the gem does not finish loading.
         let cached = catch_unwind(AssertUnwindSafe(|| T::class(ruby)));
