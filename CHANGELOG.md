@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.8.0](https://github.com/seuros/matryona_machines/compare/matryona-machines-v0.7.0...matryona-machines-v0.8.0) (2026-12-31)
+
+
+### ⚠ BREAKING CHANGES
+
+* the `ruby` feature now exposes magnus 0.10 types. Gems must move their own magnus dependency to 0.10 at the same time.
+
+### Features
+
+* update magnus to 0.10 ([1183abd](https://github.com/seuros/matryona_machines/commit/1183abd8f83eabe4cb49a2d8e1809ccb1bfa3cc0))
+
 ## [0.7.0](https://github.com/seuros/matryona_machines/compare/matryona-machines-v0.6.0...matryona-machines-v0.7.0) (2026-11-19)
 
 
