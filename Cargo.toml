@@ -32,7 +32,7 @@ resolver = "3"
 [features]
 default = []
 # The binding glue. Pulls `magnus` and with it `std`; never enable it in a core.
-ruby = ["dep:magnus"]
+ruby = ["dep:magnus", "dep:rb-sys"]
 # Deterministic RNGs and the refused-and-unchanged assertion for cores'
 # dev-dependencies. Stays `no_std`.
 testing = []
@@ -48,6 +48,9 @@ magnus = { version = "0.10", default-features = false, features = [
     "r_struct",
     "typed_data",
 ], optional = true }
+# Nothing here calls rb-sys directly: the compiled fallback implements the
+# stable API for a Ruby rb-sys ships no pre-generated bindings for (4.1).
+rb-sys = { version = "0.9.130", default-features = false, features = ["stable-api-compiled-fallback"], optional = true }
 
 [lints.rust]
 unsafe_code = "deny"
