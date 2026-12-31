@@ -23,7 +23,7 @@ harness = false
 matryona-machines = { path = "../..", features = ["ruby"] }
 # `embed` links libruby into the test binary only: this crate is never a
 # dependency, so no gem's extension is linked against it.
-magnus = { version = "0.9.3", default-features = false, features = ["embed"] }
+magnus = { version = "0.10", default-features = false, features = ["embed"] }
 rb-sys = { version = "0.9.130", default-features = false, features = ["stable-api-compiled-fallback"] }
 
 [lints.rust]

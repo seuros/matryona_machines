@@ -38,8 +38,16 @@ ruby = ["dep:magnus"]
 testing = []
 
 [dependencies]
-# `bytes` is for `RString::to_bytes`, the one safe copy of a String's bytes.
-magnus = { version = "0.9.3", default-features = false, features = ["bytes"], optional = true }
+# `bytes` is for `RString::to_bytes`, the one safe copy of a String's bytes;
+# the rest gate the types `ruby` reads and matches on.
+magnus = { version = "0.10", default-features = false, features = [
+    "bytes",
+    "encoding",
+    "r_file",
+    "r_match",
+    "r_struct",
+    "typed_data",
+], optional = true }
 
 [lints.rust]
 unsafe_code = "deny"
